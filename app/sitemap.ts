@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 import { products } from "./catalogue";
+
+export const dynamic = "force-static";
+
 const categories = [...new Set(products.map(({ category }) => category))];
 const slugify = (value: string) => value.toLowerCase().replaceAll(" ", "-");
 export default function sitemap(): MetadataRoute.Sitemap {
