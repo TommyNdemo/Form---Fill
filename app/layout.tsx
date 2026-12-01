@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { getSiteOrigin } from "./site-url";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://merchant-demo.pages.dev"),
+  metadataBase: new URL(getSiteOrigin()),
   title: { default: "Form & Fill | Nairobi Packaging Catalogue Demo", template: "%s | Form & Fill Nairobi Demo" },
   description: "A public demonstration catalogue exploring structured product discovery for packaging supplies in Nairobi.",
   robots: { index: true, follow: true },
