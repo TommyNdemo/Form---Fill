@@ -13,7 +13,7 @@ Open `http://localhost:3000`.
 
 ## Static build
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the exact canonical public origin. Then run:
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the exact canonical public origin. The build generates a plain `robots.txt` with the matching sitemap address before exporting. Then run:
 
 ```sh
 npm run build
@@ -23,7 +23,7 @@ Next.js writes static HTML and assets into `out/`. This project uses `output: "e
 
 ## Cloudflare Pages deployment
 
-Create a separate GitHub repository for this project and connect it in Cloudflare Pages. Select **Next.js (Static HTML Export)** with build command `npx next build` and output directory `out`. Add `NEXT_PUBLIC_SITE_URL=https://merchant-demo.pages.dev` as a build environment variable (change it if Cloudflare assigns a different project hostname). Git pushes to the configured production branch trigger deploys. The Pages subdomain is assigned by Cloudflare and must be confirmed in its dashboard before submitting sitemap/indexing requests.
+Create a separate GitHub repository for this project and connect it in Cloudflare Pages. Select **Next.js (Static HTML Export)** with build command `npm run build` and output directory `out`. Add `NEXT_PUBLIC_SITE_URL=https://merchant-demo.pages.dev` as a build environment variable (change it to your actual deployment hostname, including if deploying on Vercel). Git pushes to the configured production branch trigger deploys. Confirm the assigned hostname before submitting sitemap/indexing requests.
 
 ## Search discoverability
 
