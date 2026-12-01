@@ -4,9 +4,11 @@ The standalone merchant prototype lives at the site root. Its product pages are 
 
 ## OpenAI crawler controls
 
-The root `app/robots.ts` permits `OAI-SearchBot`, which OpenAI documents as its crawler for surfacing websites in ChatGPT Search. `GPTBot` is disallowed separately because OpenAI documents it as a training-content crawler. `ChatGPT-User` is a user-triggered fetch agent, not the automatic crawler controlling Search inclusion. Allowing OAI-SearchBot only makes the site eligible; OpenAI says placement is not guaranteed. Its documentation says robots changes can take around 24 hours to adjust.
+The deployed root `/robots.txt` permits `OAI-SearchBot`, which OpenAI documents as its crawler for surfacing websites in ChatGPT Search. The robots rule uses the `OAI-SearchBot` product token; it does not need to reproduce the entire browser-style user-agent string, which can change between crawler versions. OpenAI may append a `robots.txt` marker to the user-agent when fetching that file, so server logs can show a longer string for the policy request.
 
-The hosting provider, CDN, WAF and bot mitigation rules must also allow OAI-SearchBot requests and the published IP ranges. `robots.txt` is a request policy, not a firewall override. Check access logs for status codes and blocked product/assets requests after deployment.
+`GPTBot` is disallowed separately because OpenAI documents it as a training-content crawler. `ChatGPT-User` is a user-triggered fetch agent, not the automatic crawler controlling Search inclusion. Allowing OAI-SearchBot only makes the site eligible; OpenAI says placement is not guaranteed. Its documentation says robots changes can take around 24 hours to adjust.
+
+The hosting provider, CDN, WAF and bot mitigation rules must also allow OAI-SearchBot requests from OpenAI's [published SearchBot IP ranges](https://openai.com/searchbot.json). Keep this list current if you configure network-level allowlists. `robots.txt` is a request policy, not a firewall override. Check access logs for status codes and blocked product/assets requests after deployment.
 
 ## Googlebot and Chrome rendering
 
@@ -28,6 +30,7 @@ Product pages render descriptive content in HTML. JSON-LD `Product` is included 
 ## Primary documentation
 
 - [OpenAI: Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots)
+- [OpenAI: Published SearchBot IP ranges](https://openai.com/searchbot.json)
 - [OpenAI Help: Make your website available in ChatGPT Search](https://help.openai.com/en/articles/9237897-conducting-your-searches-on-search)
 - [Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
 - [Google: Product structured data overview](https://developers.google.com/search/docs/appearance/structured-data/product)
