@@ -5,5 +5,5 @@ export function getSiteOrigin() {
   const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProductionHost) return `https://${vercelProductionHost.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
 
-  return "https://merchant-demo.pages.dev";
+  return "https://form-fill-beta.vercel.app";
 }
