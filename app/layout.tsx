@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: { default: "Form & Fill | Nairobi Packaging Catalogue Demo", template: "%s | Form & Fill Nairobi Demo" },
   description: "A public demonstration catalogue exploring structured product discovery for packaging supplies in Nairobi.",
   robots: { index: true, follow: true },
+  verification: { google: "KxuIiEIJk99yGQd0L2_O3AK7c3O_i2SklyKwm0YTXAk" },
   openGraph: { type: "website", locale: "en_KE", siteName: "Form & Fill Nairobi Demo", title: "Form & Fill | Nairobi Packaging Catalogue Demo", description: "A fictional packaging catalogue prototype for product discovery." },
 };
 
