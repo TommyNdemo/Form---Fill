@@ -1,3 +1,3 @@
 import Link from "next/link";
-export const metadata = { title: "About this demonstration", description: "About the Form & Fill Nairobi packaging catalogue prototype." };
+export const metadata = { title: "About this demonstration", description: "About the Form & Fill Nairobi packaging catalogue prototype.", alternates: { canonical: "/about/" } };
 export default function AboutPage() { return <main className="text-page"><p className="eyebrow">ABOUT THIS DEMO</p><h1>A prototype for clearer product discovery.</h1><p>Form &amp; Fill is a fictional merchant identity used to demonstrate how product information can be presented on a public website. It is not a registered or operating business.</p><p>This site has no inventory, address, phone number or checkout. Product names and attributes are illustrative and must be verified before anyone uses them to make a purchase or packaging decision.</p><Link className="back-link" href="/">← Return to catalogue</Link></main>; }

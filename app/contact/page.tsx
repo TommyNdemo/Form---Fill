@@ -1,3 +1,3 @@
 import Link from "next/link";
-export const metadata = { title: "Contact", description: "Contact information for the Form & Fill website demonstration." };
+export const metadata = { title: "Contact", description: "Contact information for the Form & Fill website demonstration.", alternates: { canonical: "/contact/" } };
 export default function ContactPage() { return <main className="text-page"><p className="eyebrow">CONTACT</p><h1>This prototype is not a supplier.</h1><p>There is no merchant contact or sales desk for this demonstration. No orders, quotes or fulfilment requests can be made through this website.</p><p>For the discoverability experiment, the next step is to replace this prototype identity with a consenting real SME and verified product information.</p><Link className="back-link" href="/">← Return to catalogue</Link></main>; }

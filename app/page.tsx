@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { products } from "./catalogue";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function DiscoverHome() {
   return <>
     <header className="topbar"><Link className="wordmark" href="/">FORM &amp; FILL <span>NAIROBI · DEMO</span></Link><nav><a href="#catalogue">Catalogue</a><Link href="/about">About</Link><Link href="/contact">Contact</Link></nav></header>
